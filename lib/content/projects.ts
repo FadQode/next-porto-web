@@ -8,6 +8,8 @@ import gfaNews from "@/public/asset/Project-Pics/gfa.jpeg";
 import gemastik from "@/public/asset/Project-Pics/gemastik.png";
 import umrahTravel from "@/public/asset/Project-Pics/umrah-travel.png";
 import access from "@/public/asset/Project-Pics/Access.png";
+import pos from "@/public/asset/Project-Pics/POS.png";
+import lexcrawl from "@/public/asset/Project-Pics/lexcrawl.png";
 import type { StaticImageData } from "next/image";
 
 export type ProjectStatus = "completed" | "in-progress";
@@ -152,5 +154,41 @@ export const projectContent: Project[] = [
     githubUrl: "",
     image: access,
     completionDate: "2026",
-  }
+  },
+  {
+    id: 11,
+    title: "Point of Sale System For Store",
+    description:
+      "Build an full fledged working point of sale system for doing transaction, stock monitoring, revenue or loss insight and many other features",
+    status: "completed",
+    technologies: [
+      "Backend Development",
+      "NEST.JS",
+      "Database and System Design",
+      "Backend API",
+      "Analytics",
+    ],
+    githubUrl: "",
+    image: pos,
+    completionDate: "2026",
+  },  
+  {
+    id: 11,
+    title: "Lexcrawl-Scraping website data for News and Insight",
+    description:
+      "Built an crawler and ETL pipeline for Some news and report website to power a dashboard that provide updated news and report form those respective sites",
+    status: "completed",
+    technologies: [
+      "ETL Pipeline",
+      "FastAPI",
+      "Database and System Design",
+      "Backend API",
+      "Web Crwaling",
+      "FireCrawl",
+    ],
+    githubUrl: "https://github.com/FadQode/lecrawl",
+    liveUrl: "https://lexcrawler-dashboard.vercel.app/",
+    image: lexcrawl,
+    completionDate: "2026",
+  },
 ];
