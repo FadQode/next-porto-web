@@ -173,7 +173,7 @@ export const projectContent: Project[] = [
     completionDate: "2026",
   },  
   {
-    id: 11,
+    id: 12,
     title: "Lexcrawl-Scraping website data for News and Insight",
     description:
       "Built an crawler and ETL pipeline for Some news and report website to power a dashboard that provide updated news and report form those respective sites",

@@ -164,16 +164,40 @@ export default function GalaxyStarfield({
       }
     };
 
-    resize();
-    window.addEventListener("resize", resize);
-    rafRef.current = requestAnimationFrame(draw);
+    const start = () => {
+      if (rafRef.current === null && !prefersReducedMotion) {
+        rafRef.current = requestAnimationFrame(draw);
+      }
+    };
 
-    return () => {
-      window.removeEventListener("resize", resize);
-
+    const stop = () => {
       if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
       }
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    // Only animate while the canvas is actually on screen: an off-screen
+    // starfield is invisible, so pausing its RAF loop saves CPU/battery
+    // without any visual change.
+    const visibility = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) start();
+        else stop();
+      },
+      { threshold: 0 },
+    );
+    visibility.observe(canvas);
+
+    start();
+
+    return () => {
+      visibility.disconnect();
+      window.removeEventListener("resize", resize);
+      stop();
     };
   }, [density, withBackdrop]);
 

@@ -119,7 +119,17 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* Keep the reveal animation's sideways slide from exposing a gap at the
+     edges. overflow-x: clip (not hidden) does not create a scroll container,
+     so GSAP ScrollTrigger is unaffected; the dark base means no white can
+     show even during overscroll. */
+  html {
+    background-color: #2d626a;
+    overflow-x: clip;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background-color: #2d626a;
+    overflow-x: clip;
   }
 }
